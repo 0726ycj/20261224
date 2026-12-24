@@ -1,0 +1,236 @@
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  background: #9bd6e8;
+}
+
+#game {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+}
+
+#game canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#sketch-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+#sketch-layer canvas {
+  display: block;
+  pointer-events: none;
+}
+
+#hud {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 18px;
+  color: #365247;
+  text-shadow: 0 1px 2px #fff;
+}
+
+.top-bar h1 {
+  margin: 0;
+  font-size: clamp(20px, 3vw, 30px);
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.stats span,
+.game-controls button,
+#mobileControls button {
+  background: rgba(255,255,255,.88);
+  border: 1px solid rgba(93,126,91,.35);
+  border-radius: 14px;
+  padding: 9px 12px;
+  color: #365247;
+  box-shadow: 0 3px 12px rgba(38,75,48,.12);
+}
+
+.game-controls {
+  position: absolute;
+  top: 82px;
+  left: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(.97);
+  transform: translateY(-1px);
+}
+
+#toast {
+  position: absolute;
+  left: 50%;
+  bottom: 90px;
+  transform: translateX(-50%);
+  padding: 10px 18px;
+  border-radius: 16px;
+  background: rgba(255,255,255,.94);
+  color: #365247;
+  opacity: 0;
+  transition: opacity .2s;
+  pointer-events: none;
+}
+
+#toast.show {
+  opacity: 1;
+}
+
+#modal,
+#customPanel {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(92vw, 460px);
+  max-height: 80vh;
+  overflow: auto;
+  padding: 20px;
+  border-radius: 20px;
+  background: rgba(255,250,240,.97);
+  color: #365247;
+  box-shadow: 0 12px 40px rgba(0,0,0,.22);
+  pointer-events: auto;
+}
+
+#modal.hidden,
+#customPanel.hidden {
+  display: none;
+}
+
+#panel h2,
+#customPanel h2 {
+  margin-top: 0;
+}
+
+#panel button,
+#customPanel button {
+  margin: 5px;
+  padding: 9px 13px;
+  border: 0;
+  border-radius: 12px;
+  background: #f2c4d2;
+  color: #553c49;
+}
+
+#customPanel label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 10px 0;
+}
+
+#customPanel input,
+#customPanel select {
+  max-width: 150px;
+}
+
+#mobileControls {
+  position: absolute;
+  right: 18px;
+  bottom: 45px;
+  display: grid;
+  gap: 5px;
+  justify-items: center;
+  pointer-events: auto;
+}
+
+#mobileControls button {
+  min-width: 48px;
+  min-height: 44px;
+  font-size: 18px;
+  touch-action: none;
+}
+
+#mobileControls div {
+  display: flex;
+  gap: 5px;
+}
+
+.help {
+  position: absolute;
+  left: 16px;
+  bottom: 12px;
+  margin: 0;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: rgba(255,255,255,.78);
+  color: #365247;
+  font-size: 12px;
+}
+
+#hud button,
+#hud input,
+#hud select {
+  pointer-events: auto;
+}
+
+@media (max-width: 650px) {
+  .top-bar {
+    display: block;
+    padding: 10px;
+  }
+
+  .stats {
+    justify-content: flex-start;
+    margin-top: 8px;
+    gap: 5px;
+  }
+
+  .stats span {
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+
+  .game-controls {
+    top: 112px;
+    left: 10px;
+    right: 10px;
+  }
+
+  .game-controls button {
+    padding: 7px 9px;
+    font-size: 12px;
+  }
+
+  .help {
+    max-width: 62vw;
+    font-size: 10px;
+  }
+}

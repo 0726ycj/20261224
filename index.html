@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>星芽島日記 🌸</title>
+  <link rel="stylesheet" href="./style.css">
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+</head>
+<body>
+  <main id="game" aria-label="星芽島 3D 遊戲畫面"></main>
+  <div id="sketch-layer" aria-hidden="true"></div>
+
+  <div id="hud">
+    <header class="top-bar">
+      <h1>🌱 星芽島日記</h1>
+      <div class="stats">
+        <span id="coins">🪙 20</span>
+        <span id="debt">🏡 房貸 120</span>
+        <span id="score">⭐ 0</span>
+        <span id="clock">🕒 --:--</span>
+        <span id="weatherLabel">☀️ 春季</span>
+      </div>
+    </header>
+
+    <nav class="game-controls" aria-label="遊戲操作">
+      <button id="talkBtn">互動 E</button>
+      <button id="hintBtn">提示 H</button>
+      <button id="houseBtn">進入／離開房子</button>
+      <button id="decorateBtn">家具模式</button>
+      <button id="repayBtn">償還房貸</button>
+      <button id="customBtn">角色造型</button>
+    </nav>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <section id="modal" class="hidden" role="dialog" aria-modal="true">
+      <div id="panel"></div>
+      <button class="closeModal" type="button">關閉</button>
+    </section>
+
+    <section id="customPanel" class="hidden" aria-label="角色造型設定">
+      <h2>🌸 角色造型</h2>
+      <label>角色名字 <input id="avatarName" value="星芽" maxlength="12"></label>
+      <label>頭髮顏色 <input id="hairColor" type="color" value="#49332e"></label>
+      <label>眼睛顏色 <input id="eyeColor" type="color" value="#4b91b5"></label>
+      <label>膚色 <input id="skinColor" type="color" value="#f2c6a5"></label>
+      <label>服裝顏色 <input id="clothColor" type="color" value="#e98cae"></label>
+      <label>髮型
+        <select id="hairStyle">
+          <option value="long">長髮</option>
+          <option value="twin">雙馬尾</option>
+          <option value="short">短髮</option>
+        </select>
+      </label>
+      <div class="panel-actions">
+        <button id="saveAvatar" type="button">儲存造型</button>
+        <button class="closeModal" type="button">關閉</button>
+      </div>
+    </section>
+
+    <div id="mobileControls" aria-label="觸控移動">
+      <button data-key="w" aria-label="向前">▲</button>
+      <div>
+        <button data-key="a" aria-label="向左">◀</button>
+        <button data-key="s" aria-label="向後">▼</button>
+        <button data-key="d" aria-label="向右">▶</button>
+      </div>
+    </div>
+
+    <p class="help">移動：W A S D／方向鍵　互動：E　提示：H　滑鼠拖曳旋轉視角、滾輪縮放</p>
+  </div>
+
+  <script src="./sketch.js"></script>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
